@@ -1,0 +1,911 @@
+/* ============================================================
+   Tarot × Arcana — obsidian, royal purple, burnished gold,
+   crimson CTAs, parchment ivory. Structure after Buck's Sauce.
+   ============================================================ */
+:root {
+  --ink: #0f0a14; /* obsidian background */
+  --ink-2: #16101f; /* raised surface */
+  --card: #1a1226; /* card face */
+  --card-edge: #4b1f6f; /* royal purple */
+  --purple: #4b1f6f;
+  --lavender: #b18fdd;
+  --gold: #c9a227;
+  --gold-bright: #e3c558;
+  --gold-dim: rgba(201, 162, 39, 0.35);
+  --line: rgba(201, 162, 39, 0.22);
+  --crimson: #8c1d3c;
+  --crimson-bright: #b03457;
+  --ivory: #ede3d0; /* parchment */
+  --ivory-dim: #c6b9a2;
+  --font-display: "Cinzel", "Times New Roman", serif;
+  --font-body: "Josefin Sans", "Helvetica Neue", sans-serif;
+  --ease: cubic-bezier(0.25, 0.6, 0.3, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1.06rem;
+  font-weight: 300;
+  background: var(--ink);
+  background-image: radial-gradient(
+      ellipse 80% 50% at 50% -10%,
+      rgba(75, 31, 111, 0.5),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 60% 40% at 80% 110%,
+      rgba(140, 29, 60, 0.25),
+      transparent
+    );
+  color: var(--ivory);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ============ Starfield canvas ============ */
+#stars {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.nav,
+.hero,
+.marquee,
+main,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============ Nav ============ */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1rem 2rem;
+  background: rgba(15, 10, 20, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  text-decoration: none;
+  transition: color 200ms var(--ease);
+}
+
+.nav-logo:hover {
+  color: var(--gold-bright);
+}
+
+.star-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ivory-dim);
+  text-decoration: none;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid transparent;
+  transition: color 200ms var(--ease), border-color 200ms var(--ease);
+}
+
+.nav-links a:hover {
+  color: var(--gold-bright);
+  border-bottom-color: var(--gold-dim);
+}
+
+.nav-social {
+  display: flex;
+  gap: 1rem;
+}
+
+.nav-social a {
+  color: var(--ivory-dim);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  transition: color 200ms var(--ease);
+}
+
+.nav-social a:hover {
+  color: var(--gold-bright);
+}
+
+a:focus-visible,
+.btn:focus-visible,
+.flip-card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ============ Hero ============ */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 3rem;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 8rem 2rem 5rem;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.25rem;
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 9.5vw, 5.4rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  margin-bottom: 1.5rem;
+}
+
+.hero-name em {
+  font-style: normal;
+  color: transparent;
+  background: linear-gradient(160deg, var(--gold-bright), var(--gold) 55%, var(--crimson-bright));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.hero-mission {
+  font-size: 1.2rem;
+  color: var(--ivory-dim);
+  max-width: 30rem;
+  margin-bottom: 2.25rem;
+}
+
+.hero-mission strong,
+.section-lead strong {
+  color: var(--ivory);
+  font-weight: 500;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* ============ Buttons ============ */
+.btn {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ivory);
+  background: linear-gradient(160deg, var(--crimson-bright), var(--crimson));
+  padding: 0.95rem 1.9rem;
+  border: 1px solid var(--gold-dim);
+  cursor: pointer;
+  transition: box-shadow 250ms var(--ease), background 250ms var(--ease),
+    border-color 250ms var(--ease);
+}
+
+.btn:hover {
+  box-shadow: 0 0 26px rgba(176, 52, 87, 0.5);
+  border-color: var(--gold);
+  background: linear-gradient(160deg, #c44468, var(--crimson-bright));
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold-dim);
+}
+
+.btn-ghost:hover {
+  background: rgba(201, 162, 39, 0.08);
+  box-shadow: 0 0 18px rgba(201, 162, 39, 0.2);
+}
+
+/* ============ Tarot card frame ============ */
+.tarot-card {
+  background: linear-gradient(170deg, var(--card), #130c1e 70%);
+  border: 1px solid var(--gold-dim);
+  border-radius: 14px;
+  padding: 9px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55),
+    inset 0 0 30px rgba(75, 31, 111, 0.25);
+}
+
+.tarot-inner {
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.4rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+/* ornate corner ticks */
+.tarot-inner::before,
+.tarot-inner::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--gold);
+  border-style: solid;
+  opacity: 0.75;
+}
+
+.tarot-inner::before {
+  top: 6px;
+  left: 6px;
+  border-width: 1px 0 0 1px;
+}
+
+.tarot-inner::after {
+  bottom: 6px;
+  right: 6px;
+  border-width: 0 1px 1px 0;
+}
+
+.tarot-numeral {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  color: var(--gold);
+  margin-bottom: 0.8rem;
+}
+
+.tarot-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  margin-top: 0.9rem;
+}
+
+/* ============ Hero card ============ */
+.hero-card-wrap {
+  display: flex;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+.hero-card {
+  width: min(320px, 78vw);
+  aspect-ratio: 3 / 5;
+  will-change: transform;
+  transition: transform 300ms var(--ease), box-shadow 300ms var(--ease);
+  animation: card-float 7s ease-in-out infinite;
+}
+
+.hero-card.deal-in {
+  animation: card-deal 900ms var(--ease) both,
+    card-float 7s ease-in-out 900ms infinite;
+}
+
+.hero-card:hover {
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65),
+    0 0 45px rgba(201, 162, 39, 0.18), 0 0 70px rgba(140, 29, 60, 0.25),
+    inset 0 0 30px rgba(75, 31, 111, 0.3);
+}
+
+.hero-card .tarot-inner {
+  justify-content: space-between;
+  padding: 1.6rem 1.2rem;
+}
+
+.tarot-art {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tarot-art svg {
+  width: 88%;
+  max-height: 100%;
+}
+
+@keyframes card-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(1deg);
+  }
+}
+
+@keyframes card-deal {
+  0% {
+    opacity: 0;
+    transform: translateY(60px) rotate(10deg) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(-1deg) scale(1);
+  }
+}
+
+/* ============ Marquee ticker ============ */
+.marquee {
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(90deg, rgba(75, 31, 111, 0.35), rgba(140, 29, 60, 0.3), rgba(75, 31, 111, 0.35));
+  padding: 0.85rem 0;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+
+.marquee-track span {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ============ Sections ============ */
+.section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 700ms var(--ease), transform 700ms var(--ease);
+}
+
+.section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section-head {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-numeral {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--crimson-bright);
+  margin-bottom: 0.6rem;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+
+.section-sub {
+  font-style: italic;
+  color: var(--lavender);
+  margin-top: 1rem;
+  font-size: 1.1rem;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 1.2rem;
+}
+
+.divider .star-icon {
+  width: 12px;
+  height: 12px;
+}
+
+.divider-line {
+  width: 72px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim));
+}
+
+.divider-line:last-child {
+  background: linear-gradient(90deg, var(--gold-dim), transparent);
+}
+
+.section-lead {
+  font-size: 1.22rem;
+  color: var(--ivory-dim);
+  max-width: 42rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* ============ Project grid — flip cards ============ */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+  perspective: 1200px;
+}
+
+.flip-card {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  aspect-ratio: 3 / 4.6;
+  perspective: 1000px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.flip-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 600ms var(--ease);
+}
+
+.flip-card:hover .flip-inner,
+.flip-card:focus-visible .flip-inner,
+.flip-card.flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face .tarot-inner {
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(170deg, #23133a, #150c20 70%);
+}
+
+.flip-art {
+  display: block;
+  width: 64px;
+  height: 64px;
+  color: var(--gold);
+  margin: 1rem 0;
+}
+
+.flip-art svg {
+  width: 100%;
+  height: 100%;
+}
+
+.flip-sub {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  color: var(--lavender);
+  text-transform: lowercase;
+}
+
+.flip-back-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 0.6rem;
+}
+
+.flip-desc {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ivory-dim);
+  margin-bottom: 0.9rem;
+}
+
+.flip-stack {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--crimson-bright);
+  border: 1px solid rgba(176, 52, 87, 0.4);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+}
+
+.flip-card:hover .flip-face.flip-front,
+.flip-card:hover .flip-face.flip-back {
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55),
+    0 0 30px rgba(201, 162, 39, 0.14), 0 0 50px rgba(140, 29, 60, 0.18);
+}
+
+.project-more {
+  text-align: center;
+  margin-top: 2.5rem;
+  font-style: italic;
+  color: var(--ivory-dim);
+}
+
+.project-more a {
+  color: var(--gold-bright);
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold-dim);
+  transition: color 200ms var(--ease);
+}
+
+.project-more a:hover {
+  color: var(--ivory);
+}
+
+/* ============ Tool row ============ */
+.tool-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.25rem;
+}
+
+.tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.6rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(26, 18, 38, 0.55);
+  transition: border-color 250ms var(--ease), box-shadow 250ms var(--ease),
+    transform 250ms var(--ease);
+}
+
+.tool:hover {
+  border-color: var(--gold-dim);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45),
+    0 0 22px rgba(201, 162, 39, 0.12);
+}
+
+.tool-icon {
+  width: 34px;
+  height: 34px;
+  color: var(--gold);
+}
+
+.tool-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.tool-name {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+
+/* ============ Timeline ============ */
+.timeline {
+  list-style: none;
+  max-width: 40rem;
+  margin: 3rem auto 0;
+  border-left: 1px solid var(--gold-dim);
+  padding-left: 1.75rem;
+}
+
+.timeline li {
+  position: relative;
+  padding-bottom: 1.6rem;
+}
+
+.timeline li:last-child {
+  padding-bottom: 0;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.75rem - 5px);
+  top: 0.5rem;
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  background: var(--ink);
+  border: 1px solid var(--gold);
+}
+
+.timeline-date {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--crimson-bright);
+}
+
+.timeline-role {
+  color: var(--ivory-dim);
+}
+
+.timeline-role strong {
+  color: var(--ivory);
+  font-weight: 500;
+}
+
+/* ============ Stats ============ */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 3.5rem;
+}
+
+.stat {
+  text-align: center;
+  padding: 1.8rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(26, 18, 38, 0.55);
+  transition: border-color 250ms var(--ease), box-shadow 250ms var(--ease);
+}
+
+.stat:hover {
+  border-color: var(--gold-dim);
+  box-shadow: 0 0 24px rgba(201, 162, 39, 0.12);
+}
+
+.stat-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 600;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 0.7rem;
+}
+
+.stat-label {
+  font-size: 0.98rem;
+  color: var(--ivory-dim);
+}
+
+/* ============ Contact ============ */
+.section-contact {
+  text-align: center;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2.4rem;
+}
+
+/* ============ Footer ============ */
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 2.5rem 2rem 3rem;
+  text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.8rem;
+  margin-bottom: 1.4rem;
+}
+
+.footer-links a {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ivory-dim);
+  text-decoration: none;
+  transition: color 200ms var(--ease);
+}
+
+.footer-links a:hover {
+  color: var(--gold-bright);
+}
+
+.footer-note {
+  font-style: italic;
+  color: var(--lavender);
+  font-size: 0.95rem;
+}
+
+/* ============ Responsive ============ */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+    padding-top: 7rem;
+    gap: 3.5rem;
+  }
+
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+    max-width: 340px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .tool-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .stat-row {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 3rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav {
+    padding: 0.8rem 1rem;
+  }
+
+  .nav-logo {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .section {
+    padding: 4.5rem 1.25rem;
+  }
+
+  .tool-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ============ Reduced motion ============ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-card,
+  .hero-card.deal-in {
+    animation: none;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  .section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
